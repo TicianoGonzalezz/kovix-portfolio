@@ -15,100 +15,203 @@
 <meta property="og:image" content="https://kovix.com.uy/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a portfolio a client scans in seconds before hiring for a project
-   IDEA a transit map: every project is a line with its own colour; systems are drawn as routes through their stations
-   PICTURE the project grid itself, then the Web Analytics data route with PostgreSQL as the big interchange
-   COLOUR white, ink #0e1116, line colours blue #0a5cff (Web Analytics, PostgreSQL), red #e6261f, amber #ffb400, green #00a05a; night #0e1116
-   TYPE Figtree 800 for titles, Figtree 400-600 for text
-   LAYOUT laptop: slim header, one intro row with filters, 3x2 grid of projects in the first screen, featured route below; phone: one column, same order */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#eef0f3);--mute:light-dark(#596170,#9ea6b4);--rule:light-dark(#e2e5ea,#272c35);--panel:light-dark(#f4f6f9,#161a21);--blue:light-dark(#0a5cff,#5b93ff);--red:light-dark(#e6261f,#ff6158);--amber:light-dark(#ffb400,#ffc53d);--green:light-dark(#00a05a,#2fc77f);--pink:light-dark(#c2185b,#ff6fa8);--blk:light-dark(#0e1116,#d9dde4);--tint:color-mix(in srgb,var(--blue) 9%,var(--bg))}
+/* VOICE work: a studio portfolio a client scans in seconds before calling
+   IDEA a studio's work wall: the real screens of each project, pinned on the brand's blue
+   PICTURE a collage of browser windows and phones with the real projects, each one a link
+   COLOUR Kovix blue #0a5cff as full-bleed bands (top and contact), ink #0e1116, white; night #0b0e13
+   TYPE Outfit 600-700 (geometric, like the Kovix wordmark) + Inter 400-600
+   LAYOUT laptop: blue band with title left and the wall right; then services, project rows, stack matrix + process, blue contact. phone: one column, same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e13);--ink:light-dark(#0e1116,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--rule:light-dark(#e2e6ed,#242a35);--panel:light-dark(#f1f4f9,#131821);--blue:light-dark(#0a5cff,#6b9dff);--kb:light-dark(#0a5cff,#0b4ed6);--on:#ffffff;--onm:#dfe8ff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
-h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+h1,h2,h3{margin:0;font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;font-weight:700}
+h3{font-weight:600}
 p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.top{border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:60px}
-.brand{text-decoration:none;display:flex;align-items:center;min-height:44px}
-.lg{display:block;color:var(--ink)}
-.lg .k-st{fill:var(--bg)}
-.lg .k-ch{fill:var(--blue)}
-.foot .lg{color:#ffffff}
-.foot .lg .k-st{fill:#0e1116}
-.foot .lg .k-ch{fill:#0a5cff}
-.top nav{display:flex;gap:2px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.kb{background:var(--kb);color:var(--on)}
+.kb :focus-visible{outline-color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;min-height:68px}
+.brand{display:flex;align-items:center;min-height:44px}
+.lg .k-sq{fill:#0e1116}
+.lg .k-st{fill:#ffffff}
+.lg .k-ch{fill:#0a5cff}
+.lg .k-wm{fill:currentColor}
+.top nav{display:flex;flex-wrap:wrap;gap:2px}
 .top nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
-.top nav a:hover{background:var(--panel)}
-.intro{padding-block:18px 14px}
-.intro .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 40px;flex-wrap:wrap}
-.intro .wrap>div:first-child{flex:1 1 420px}
-.intro .wrap>div:last-child{flex:0 1 560px}
-h1{font-size:clamp(30px,3.2vw,36px)}
-.tag{color:var(--mute);font-size:16.5px;margin-top:4px;max-width:34em}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.chips button{font:inherit;font-size:14px;font-weight:500;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-.chips button:hover{border-color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.live{font-size:14px;color:var(--mute);margin-top:4px;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:40px}
-.card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;overflow:hidden;text-decoration:none;background:var(--bg);transition:transform .2s,border-color .2s,opacity .2s}
-.card:hover{border-color:var(--ink);transform:translateY(-2px)}
-.card.dim{opacity:.28}
-.th{height:122px;background:var(--panel);overflow:hidden;border-bottom:1px solid var(--rule)}
-.th{position:relative}
-.th img{width:100%;height:100%;object-fit:cover;object-position:top}
-.dtg{margin-top:14px;padding:0}
-.dtg li{font-size:14px;padding:3px 10px}
-.weak{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px)}
-.weak .steps li::after{background:var(--panel)}
-.wl{color:var(--mute);max-width:46em;margin:-4px 0 22px}
-.pts.wp{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.gal figure{margin:0}
-.gal img{border:1px solid var(--rule);border-radius:10px}
-.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
-.cb{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.by{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
-.by span{display:flex;align-items:center;gap:8px}
-.by i{width:12px;height:12px;border-radius:50%;border:3px solid var(--c);flex:none}
-.card h3{font-size:21px}
-.ds{font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tg{list-style:none;margin:auto 0 0;padding:6px 0 0;display:flex;flex-wrap:wrap;gap:5px}
-.tg li{font-size:13px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--panel);white-space:nowrap}
-.fx{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 36px;margin-top:28px;align-items:start}
-.brw{margin:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.brw .bar{height:32px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--rule);background:var(--panel)}
-.brw .bar i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
-.brw .bar span{font-size:13px;color:var(--mute);margin-left:8px}
-.brw figcaption{font-size:14px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--rule)}
-.pts.v{grid-template-columns:minmax(0,1fr);margin-top:0;gap:16px}
-.fh{font-size:20px;margin:40px 0 16px}
-.flow b{font-size:14px}
-.flow span{font-size:13px}
-.flow li.hub b{font-size:17px;font-weight:800;color:var(--c)}
-.flow li.hub::after{width:26px;height:26px;top:-2px;left:-4px;background:var(--c);border-color:var(--bg);box-shadow:0 0 0 2px var(--c)}
-.feat{background:var(--panel);padding-block:clamp(32px,5vw,64px)}
-.feat h2,.dt h2{font-size:clamp(28px,3.4vw,40px)}
-.lead{font-size:18px;color:var(--mute);margin-top:12px;max-width:44em}
-.fig{position:relative;min-height:260px;margin-top:28px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:28px}
-.pts div{border-top:2px solid var(--ink);padding-top:10px}
-.pts b{display:block;font-size:17px;margin-bottom:4px}
-.pts p{font-size:15px;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--bg)}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.btn.p{background:var(--ink);color:var(--bg)}
+.top nav a:hover{background:rgba(255,255,255,.16)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 56px;align-items:center;padding-block:clamp(20px,3vw,40px) clamp(48px,6vw,88px)}
+.hero h1{font-size:clamp(50px,6.6vw,92px);line-height:.96;letter-spacing:-.035em}
+.sub{font-size:clamp(17px,1.5vw,20px);margin-top:22px;max-width:30em;color:var(--onm)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:10px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:15px;background:transparent;cursor:pointer}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:not(.p):hover{color:var(--blue)}
+.kb .btn{color:#fff;border-color:rgba(255,255,255,.6)}
+.kb .btn:hover{border-color:#fff;background:rgba(255,255,255,.12);color:#fff}
+.kb .btn.w{background:#fff;color:#0a5cff;border-color:#fff}
+.kb .btn.w:hover{background:#0e1116;color:#fff;border-color:#0e1116}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;max-width:460px}
+.nums div{border-top:1.5px solid rgba(255,255,255,.45);padding-top:10px}
+.nums b{display:block;font:700 clamp(34px,3.4vw,46px)/1 Outfit,sans-serif}
+.nums span{font-size:14px;color:var(--onm)}
+.wall{position:relative;aspect-ratio:7/5}
+.wall a{position:absolute;display:block;text-decoration:none;transition:transform .25s}
+.wall a:hover{transform:translate(-5px,-5px)}
+.bw{display:block;border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px rgba(14,17,22,.22),14px 14px 0 rgba(14,17,22,.28)}
+.bar{height:28px;display:flex;align-items:center;gap:5px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.bar i{width:8px;height:8px;border-radius:50%;background:var(--rule);flex:none}
+.bar span{font-size:12.5px;color:var(--mute);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.ph{display:block;border:5px solid #0e1116;border-radius:22px;overflow:hidden;background:#0e1116;box-shadow:12px 12px 0 rgba(14,17,22,.28)}
+.ph img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.w1{left:30%;top:0;width:70%}
+.w2{left:0;top:27%;width:70%}
+.p1{right:1%;bottom:0;width:20%}
+.p2{left:57%;bottom:-2%;width:17%}
+.sec{padding-block:clamp(48px,6vw,88px)}
+.sec h2{font-size:clamp(34px,4vw,52px)}
+.do .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px}
+.do .lede{color:var(--mute);margin-top:14px;font-size:17px}
+.svc{border-top:2px solid var(--ink);padding-top:18px}
+.svc h3{font-size:24px}
+.svc p{color:var(--mute);margin-top:8px;font-size:15.5px}
+.svc ul{margin-top:14px}
+.svc li a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--rule);text-decoration:none;font-weight:600}
+.svc li a:hover{color:var(--blue)}
+.ixh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:28px}
+.ixh p{color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;align-items:center;padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--rule)}
+.row.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.row.flip .shot{order:-1}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--mute);margin-bottom:12px}
+.meta b{color:var(--ink);font-weight:600}
+.row h3{font-size:clamp(32px,3.6vw,46px);font-weight:700}
+.row h3 a{text-decoration:none}
+.row h3 a:hover{color:var(--blue)}
+.row .ds{font-size:17px;color:var(--mute);margin-top:12px;max-width:34em}
+.kf{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px}
+.kf b{display:block;font:700 36px/1 Outfit,sans-serif;color:var(--blue)}
+.kf span{font-size:14px;color:var(--mute)}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.tg li{font-size:13px;font-weight:500;padding:3px 9px;border-radius:6px;background:var(--panel);white-space:nowrap}
+.shot{position:relative;display:block;text-decoration:none}
+.shot.hm{padding-bottom:7%}
+.shot.hm .bw{width:86%}
+.shot .ph{position:absolute;right:0;bottom:0;width:21%}
+.shot .bw{box-shadow:0 0 0 1px var(--rule),14px 14px 0 color-mix(in srgb,var(--blue) 20%,transparent);transition:transform .25s}
+.shot:hover .bw{transform:translate(-4px,-4px)}
+.stb{background:var(--panel)}
+.sth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:36px}
+.find{color:var(--mute);font-size:17px;max-width:36em}
+.scroll{overflow-x:auto}
+.stk{display:grid;grid-template-columns:minmax(150px,.9fr) repeat(6,minmax(0,1fr));gap:8px 10px}
+.tw{display:grid;grid-row:span 6;grid-template-rows:subgrid;gap:8px}
+.twh{display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;padding:0 2px 6px}
+.twh b{font:600 18px/1.15 Outfit,sans-serif}
+.twh span{font-size:13px;color:var(--mute);margin-top:3px}
+.twh:hover b{color:var(--blue)}
+.lb{display:flex;flex-direction:column;justify-content:center;padding-right:8px}
+.lb b{font:600 17px/1.2 Outfit,sans-serif}
+.lb span{font-size:13.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.ly{border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.35;font-weight:500}
+.ly small{display:none;font-size:13px;font-weight:600}
+.ly li+li{margin-top:3px}
+.l0{background:color-mix(in srgb,var(--blue) 13%,var(--bg))}
+.l1{background:color-mix(in srgb,var(--blue) 28%,var(--bg))}
+.l2{background:var(--kb);color:#fff}
+.l3{background:light-dark(#0e1116,#2a3241);color:#fff}
+.ly.no{background:transparent;border:1.5px dashed color-mix(in srgb,var(--mute) 50%,transparent);color:var(--mute);font-weight:400;display:flex;align-items:center}
+.ig{font-size:13.5px;color:var(--mute);padding:8px 2px 0;border-top:1px solid var(--rule)}
+.ig small{display:none}
+.stn{font-size:14px;color:var(--mute);margin-top:18px}
+.proc .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;align-items:start}
+.proc .lede{color:var(--mute);margin-top:14px;font-size:17px;max-width:26em}
+.proc li{position:relative;padding:0 0 22px 34px}
+.proc li::before{content:"";position:absolute;left:7px;top:12px;bottom:-12px;width:4px;background:var(--blue)}
+.proc li:last-child::before{display:none}
+.proc li::after{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--blue);box-sizing:border-box}
+.proc b{display:block;font:600 18px/1.3 Outfit,sans-serif}
+.proc span{display:block;color:var(--mute);font-size:15px;margin-top:3px}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 64px;align-items:start}
+.ct h2{font-size:clamp(38px,4.6vw,60px)}
+.ct .wrap>div>p{color:var(--onm);margin-top:14px;font-size:17px;max-width:24em}
+.ctl li{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-top:1px solid rgba(255,255,255,.3)}
+.ctl li:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.ctl span{color:var(--onm);font-size:14px}
+.ctl a{font-size:19px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.ctl a:hover{text-decoration:underline}
+.ctl button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+.ctl button:hover{background:#fff;color:#0a5cff}
+.sig{background:#0e1116;color:#c6cdd8;padding-block:22px;font-size:14px}
+.sig .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sig .lg{color:#fff}
+.dhd .wrap{padding-block:8px clamp(40px,5vw,64px)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--mute)}
+.back:hover{color:var(--blue)}
+.kb .back{color:var(--onm)}
+.kb .back:hover{color:#fff}
+.dh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-top:10px}
+.kb .meta,.kb .meta b{color:var(--on)}
+.kb .meta span{color:var(--onm)}
+.dh h2{font-size:clamp(42px,5.6vw,72px)}
+.lead{font-size:18px;margin-top:16px;max-width:44em;color:var(--mute)}
+.kb .lead{color:var(--onm)}
+.kb .tg li{background:rgba(255,255,255,.16)}
+.figs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px 0}
+.figs div{padding:8px 0 8px 14px;border-left:1.5px solid rgba(255,255,255,.45)}
+.figs b{display:block;font:700 clamp(32px,3.4vw,44px)/1 Outfit,sans-serif}
+.figs span{font-size:14px;color:var(--onm)}
+.dbody{padding-block:clamp(32px,4vw,56px) clamp(48px,6vw,80px)}
+.dbody .bw{box-shadow:0 0 0 1px var(--rule)}
+.dbody figcaption{font-size:14px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--rule)}
+figure{margin:0}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.gal img{border:1px solid var(--rule);border-radius:10px}
+.gal figcaption{border:0;padding:6px 0 0}
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:start}
+.shots img{border:1px solid var(--rule);border-radius:10px}
+.shots.one{grid-template-columns:minmax(0,1fr);max-width:860px;margin-top:20px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.blk{margin-top:48px}
+.blk h3,.cols h3{font-size:26px;margin-bottom:14px}
+.weak{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.wl{color:var(--mute);max-width:46em;margin:-4px 0 24px}
+.steps{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:0 12px}
+.steps li{position:relative;padding-top:30px}
+.steps li::before{content:"";position:absolute;left:0;right:-12px;top:8px;height:5px;background:var(--blue)}
+.steps li:last-child::before{right:auto;width:16px}
+.steps li::after{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--blue);box-sizing:border-box}
+.weak .steps li::after{background:var(--panel)}
+.steps b{display:block;font-size:15px}
+.steps span{font-size:14px;color:var(--mute)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin-top:24px}
+.pts div{border-top:2px solid var(--ink);padding-top:10px}
+.pts b{display:block;font-size:16px;margin-bottom:4px}
+.pts p{font-size:15px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;margin-top:48px}
+.fl li{padding:12px 0;border-top:1px solid var(--rule)}
+.fl b{display:block}
+.fl span{font-size:15px;color:var(--mute)}
+table.st{border-collapse:collapse;width:100%;font-size:15px}
+table.st td{padding:12px 12px 12px 0;border-top:1px solid var(--rule);vertical-align:top}
+table.st td:first-child{font-weight:600;white-space:nowrap;width:1%}
+blockquote{margin:0;padding-left:20px;border-left:4px solid var(--blue)}
+blockquote p{font:600 clamp(22px,2.6vw,30px)/1.25 Outfit,sans-serif}
+blockquote footer{font-size:14px;color:var(--mute);margin-top:8px}
+.next{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fig{position:relative;min-height:260px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rt{stroke:var(--line);stroke-width:7;fill:none;stroke-linecap:round}
 .br{stroke:var(--ink);stroke-width:2.5;fill:none;opacity:.55}
 .st{fill:var(--bg);stroke:var(--line);stroke-width:4}
@@ -122,72 +225,23 @@ h1{font-size:clamp(30px,3.2vw,36px)}
 .dl{font-size:14px;fill:var(--mute)}
 .sg{font-size:13px;fill:var(--line);font-weight:600}
 .zl{font-size:14px;font-weight:700;fill:var(--line)}
-.dt{padding-block:24px 56px}
-.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--mute)}
-.back:hover{color:var(--ink)}
-.dh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-top:8px}
-.dh .by{justify-content:flex-start;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin-bottom:10px}
-.dh .by span{white-space:nowrap}
-.dh h2{font-size:clamp(34px,4.6vw,52px)}
-.figs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:4px 0}
-.figs div{padding:8px 0 8px 14px;border-left:2px solid var(--rule)}
-.figs b{display:block;font-size:clamp(28px,3.2vw,38px);font-weight:800;line-height:1;color:var(--c)}
-.figs span{font-size:14px;color:var(--mute)}
-.note{font-size:14px;color:var(--mute);margin-top:10px}
-.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;margin-top:28px;align-items:start}
-.shots img{border:1px solid var(--rule);border-radius:10px}
-.shots.one{grid-template-columns:minmax(0,1fr);max-width:860px}
-.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 48px;margin-top:40px}
-.cols h3,.blk h3{font-size:22px;margin-bottom:12px}
-.fl{list-style:none;margin:0;padding:0}
-.fl li{padding:11px 0;border-top:1px solid var(--rule)}
-.fl b{display:block;font-size:16px}
-.fl span{font-size:15px;color:var(--mute)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-td{padding:11px 12px 11px 0;border-top:1px solid var(--rule);vertical-align:top}
-td:first-child{font-weight:700;white-space:nowrap;width:1%}
-.blk{margin-top:44px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:0 12px;position:relative}
-.steps li{position:relative;padding-top:30px}
-.steps li::before{content:"";position:absolute;left:0;right:-12px;top:8px;height:6px;background:var(--c)}
-.steps li:last-child::before{right:auto;width:16px}
-.steps li::after{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--c);box-sizing:border-box}
-.steps b{display:block;font-size:15px}
-.steps span{font-size:14px;color:var(--mute)}
-blockquote{margin:0;padding-left:18px;border-left:4px solid var(--c)}
-blockquote p{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.25}
-blockquote footer{font-size:14px;color:var(--mute);margin-top:8px}
-.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.foot{background:#0e1116;color:#f2f4f7;padding-block:clamp(32px,5vw,56px) 24px}
-.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px;align-items:start}
-.cth h2{font-size:clamp(28px,3.4vw,40px)}
-.cth p{color:#aab2bf;margin-top:10px;max-width:24em}
-.ctl{list-style:none;margin:0;padding:0}
-.ctl li{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid #2a303a}
-.ctl li:last-child{border-bottom:1px solid #2a303a}
-.ctl span{color:#aab2bf;font-size:14px}
-.ctl a{font-size:18px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
-.ctl a:hover{text-decoration:underline}
-.ctl button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid #4a5260;background:transparent;color:#f2f4f7;cursor:pointer}
-.ctl button:hover{border-color:#f2f4f7}
-.sig{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-top:24px}
-.sig span{color:#aab2bf;font-size:14px}
 [hidden]{display:none!important}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pts{grid-template-columns:repeat(2,minmax(0,1fr))}.fx{grid-template-columns:minmax(0,1fr)}.flow li.hub::after{left:-4px}.pts.v{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{padding:0 0 16px 32px}.steps li::before{left:6px;right:auto;top:10px;bottom:-10px;width:6px;height:auto}.steps li:last-child::before{display:none}.steps li::after{top:2px}}
-@media(max-width:760px){.dh,.cols,.shots,.foot .wrap,.gal{grid-template-columns:minmax(0,1fr)}.ctl li{grid-template-columns:minmax(0,1fr) auto}.ctl li span{grid-column:1/-1}.live{text-align:left}.chips{justify-content:flex-start}.shots img.m{max-width:260px}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.pts,.pts.wp{grid-template-columns:minmax(0,1fr)}.pts.v{grid-template-columns:minmax(0,1fr)}.tag{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media(max-width:1000px){.do .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.do .intro{grid-column:1/-1}.sth{grid-template-columns:minmax(0,1fr)}.stk{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.tw.lbl{display:none}.tw{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);border-radius:12px;padding:14px;background:var(--bg)}.twh{padding:0 0 8px}.ly{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:8px;align-items:start}.ly small,.ig small{display:block}.ly.no{display:grid}.ig{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:8px;padding:8px 12px 0}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{padding:0 0 16px 32px}.steps li::before{left:6px;right:auto;top:10px;bottom:-10px;width:5px;height:auto}.steps li:last-child::before{display:none}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.wall{max-width:680px}.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip .shot{order:0}.shot{max-width:680px}.dh,.cols,.shots,.ct .wrap,.proc .wrap{grid-template-columns:minmax(0,1fr)}.pts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.do .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr)}.ctl li{grid-template-columns:minmax(0,1fr) auto}.ctl li span{grid-column:1/-1}.shots img:last-child{max-width:240px}}
+@media(max-width:600px){.top nav a{padding:10px 8px;font-size:14px}.top .hs{display:none}.nums{gap:10px}}
+@media(prefers-reduced-motion:reduce){.wall a,.shot .bw{transition:none}.wall a:hover,.shot:hover .bw{transform:none}}
 </style>
 </head>
 <body>
 
-<header class="top band">
+<header class="top band kb">
   <div class="wrap">
-    <a class="brand" href="#proyectos" aria-label="Kovix, volver al inicio"><svg class="lg" viewBox="0 0 416 96" width="121" height="28" aria-hidden="true"><rect x="0" y="0" width="96" height="96" rx="22" fill="currentColor"/><polygon points="55.39,22 69.54,22 43.54,48 69.54,74 55.39,74 29.39,48" class="k-ch"/><rect x="26.46" y="22" width="10" height="52" class="k-st"/><g transform="translate(126 0)"><polygon points="27,36 42,36 19.5,66 42,96 27,96 4.5,66" fill="currentColor"/><rect x="0" y="0" width="12" height="96" fill="currentColor"/><circle cx="86" cy="66" r="24" fill="none" stroke="currentColor" stroke-width="12"/><polygon points="128,36 140.92,36 164.92,96 152,96" fill="currentColor"/><polygon points="176,36 188.92,36 164.92,96 152,96" fill="currentColor"/><rect x="203" y="36" width="12" height="60" fill="currentColor"/><rect x="203" y="14" width="12" height="12" fill="currentColor"/><polygon points="229,36 244,36 289,96 274,96" fill="currentColor"/><polygon points="274,36 289,36 244,96 229,96" fill="currentColor"/></g></svg></a>
+    <a class="brand" href="#inicio" aria-label="Kovix, volver al inicio"><svg class="lg" viewBox="0 0 416 96" width="125" height="29" aria-hidden="true"><rect x="0" y="0" width="96" height="96" rx="22" class="k-sq"/><polygon points="55.39,22 69.54,22 43.54,48 69.54,74 55.39,74 29.39,48" class="k-ch"/><rect x="26.46" y="22" width="10" height="52" class="k-st"/><g transform="translate(126 0)" class="k-wm"><polygon points="27,36 42,36 19.5,66 42,96 27,96 4.5,66"/><rect x="0" y="0" width="12" height="96"/><circle cx="86" cy="66" r="24" fill="none" stroke="currentColor" stroke-width="12"/><polygon points="128,36 140.92,36 164.92,96 152,96"/><polygon points="176,36 188.92,36 164.92,96 152,96"/><rect x="203" y="36" width="12" height="60"/><rect x="203" y="14" width="12" height="12"/><polygon points="229,36 244,36 289,96 274,96"/><polygon points="274,36 289,36 244,96 229,96"/></g></svg></a>
     <nav aria-label="Secciones">
       <a href="#proyectos">Proyectos</a>
-      <a href="#destacado">Web Analytics</a>
+      <a href="#servicios">Qué hago</a>
+      <a class="hs" href="#proceso">Cómo trabajo</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -195,73 +249,87 @@ blockquote footer{font-size:14px;color:var(--mute);margin-top:8px}
 
 <main>
 <div id="home">
-  <section class="intro band" id="proyectos">
+  <section class="hero band kb" id="inicio">
     <div class="wrap">
       <div>
         <h1>Ticiano González</h1>
-        <p class="tag">Aplicaciones web, APIs y plataformas de datos, de la idea a producción. Proyectos presentados por Kovix, mi empresa de software.</p>
+        <p class="sub">Aplicaciones web, APIs y plataformas de datos, de la idea a producción. Proyectos presentados por Kovix, mi empresa de software.</p>
+        <div class="acts"><a class="btn w" href="#proyectos">Ver proyectos</a><a class="btn" href="https://wa.me/59899222742">Escribime por WhatsApp</a></div>
+        <div class="nums"><div><b id="nP">6</b><span>proyectos</span></div><div><b id="nC">5</b><span>clientes</span></div><div><b id="nS">3</b><span>sitios en línea</span></div></div>
       </div>
-      <div>
-        <div class="chips" id="chips" role="group" aria-label="Filtrar proyectos por tecnología"></div>
-        <p class="live" id="live" aria-live="polite"></p>
+      <div class="wall" aria-label="Pantallas de los proyectos">
+        <a class="w1" href="#trazaverde" aria-label="Ver TrazaVerde"><span class="bw"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>TrazaVerde, panel de control</span></span><img src="img/tv-panel.jpg" width="1440" height="900" alt=""></span></a>
+        <a class="w2" href="#web-analytics" aria-label="Ver Web Analytics"><span class="bw"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Web Analytics</span></span><img src="img/analytics-mock.jpg" width="1800" height="1125" alt="" style="object-position:left top"></span></a>
+        <a class="p2 ph" href="#sabores-yayaya" aria-label="Ver Sabores de la Yayáya"><img src="img/yaya-movil.jpg" width="390" height="844" alt=""></a>
+        <a class="p1 ph" href="#instinto-fishing" aria-label="Ver Instinto Fishing"><img src="img/pesca-movil.jpg" width="390" height="844" alt=""></a>
       </div>
     </div>
   </section>
 
-  <section class="band" aria-label="Proyectos">
-    <div class="wrap grid" id="grid"></div>
+  <section class="do band sec" id="servicios">
+    <div class="wrap">
+      <div class="intro"><h2>Qué hago</h2><p class="lede">Software a medida para empresas y comercios, desde el relevamiento hasta la puesta en producción.</p></div>
+      <div class="svc"><h3>Datos y tableros</h3><p>Bases de datos, cargas automáticas y tableros para que el negocio mire sus números al día.</p><ul><li><a href="#web-analytics">Web Analytics <span aria-hidden="true">→</span></a></li></ul></div>
+      <div class="svc"><h3>Aplicaciones web y móviles</h3><p>Reservas, pagos, roles de usuario, mapas y apps de campo que funcionan sin señal.</p><ul><li><a href="#tatutaller">TatuTaller <span aria-hidden="true">→</span></a></li><li><a href="#trazaverde">TrazaVerde <span aria-hidden="true">→</span></a></li></ul></div>
+      <div class="svc"><h3>Sitios y catálogos</h3><p>Sitios rápidos con catálogo, precios y pedidos que llegan por WhatsApp.</p><ul><li><a href="#materializa">Grupo Materializa <span aria-hidden="true">→</span></a></li><li><a href="#instinto-fishing">Instinto Fishing <span aria-hidden="true">→</span></a></li><li><a href="#sabores-yayaya">Sabores de la Yayáya <span aria-hidden="true">→</span></a></li></ul></div>
+    </div>
   </section>
 
-  <section class="feat band" id="destacado">
+  <section class="band sec" id="proyectos" style="padding-top:0">
     <div class="wrap">
-      <h2>Web Analytics: una plataforma de datos con PostgreSQL en el centro</h2>
-      <p class="lead">Desde que un usuario abre una app hasta el tablero que mira el negocio: replicación, modelo dimensional en PostgreSQL, orquestación de cargas y una app web con seguridad por filas. Lo construimos en el equipo de BI de Kuack Media.</p>
-      <div class="fx">
-        <figure class="brw"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Analytics</span></div><img src="img/analytics-mock.jpg" width="1800" height="1125" alt="Pantalla de inicio de la app de analytics con indicadores, sesiones diarias, usuarios por país, aplicaciones y cobros, con datos simulados" loading="lazy"><figcaption>Vista de la app con datos simulados. El sistema real es interno de Kuack Media.</figcaption></figure>
-        <div class="pts v">
-          <div><b>PostgreSQL como DWH</b><p>Cuatro capas: datos replicados, staging, modelo dimensional y reportes, con procedimientos y vistas materializadas.</p></div>
-          <div><b>Orquestación propia</b><p>Un servicio en Python encola las cargas, las ejecuta en orden y guarda su estado en PostgreSQL.</p></div>
-          <div><b>Datos sincronizados</b><p>Replicación con AWS DMS, monitor de tareas, alertas y recuperación de huecos de datos.</p></div>
-          <div><b>Acceso controlado</b><p>Roles y seguridad a nivel de filas: cada usuario ve solo sus aplicaciones, países y servicios.</p></div>
-        </div>
+      <div class="ixh"><h2>Proyectos</h2><p id="ixc"></p></div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section class="stb band sec" id="stack">
+    <div class="wrap">
+      <div class="sth"><h2>Con qué está hecho cada proyecto</h2><p class="find" id="find"></p></div>
+      <div class="stk" id="stk"></div>
+      <p class="stn">Cada proyecto, cortado por capas: de lo que ve la gente arriba a dónde corre abajo. Las cajas punteadas son capas que ese proyecto no necesita.</p>
+    </div>
+  </section>
+
+  <section class="proc band sec" id="proceso">
+    <div class="wrap">
+      <div><h2>Cómo trabajo</h2><p class="lede">Así llevo un proyecto desde la primera charla hasta que está en línea.</p></div>
+      <div>
+        <ol>
+          <li><b>Entender el negocio</b><span>Reuniones para relevar cómo se trabaja hoy. En Tatú Taller las reservas iban por WhatsApp y los productos en Excel.</span></li>
+          <li><b>Prototipo antes del código</b><span>Un diseño validado con el cliente antes de programar, como en TatuTaller.</span></li>
+          <li><b>Entregas cortas</b><span>Avances cada dos semanas, con revisión del cliente al cierre de cada una.</span></li>
+          <li><b>Pruebas y documentación</b><span>Tests automáticos, decisiones de arquitectura registradas y manuales por rol, como en TrazaVerde y Web Analytics.</span></li>
+          <li><b>En producción</b><span>Despliegue con dominio propio y HTTPS, en AWS o GitHub Pages según el tamaño del proyecto.</span></li>
+        </ol>
       </div>
-      <h3 class="fh">Recorrido del dato</h3>
-      <ol class="steps flow" style="--c:var(--blue)">
-        <li><b>Apps y landings</b><span>sesiones y eventos</span></li>
-        <li><b>API de eventos</b><span>FastAPI, lotes idempotentes</span></li>
-        <li><b>MySQL</b><span>base operativa</span></li>
-        <li><b>AWS DMS</b><span>replicación continua</span></li>
-        <li class="hub"><b>PostgreSQL</b><span>DWH en 4 capas</span></li>
-        <li><b>Redshift y Tableau</b><span>capa de reporting</span></li>
-        <li><b>App de analytics</b><span>React y FastAPI</span></li>
-      </ol>
-      <p class="note">Sobre PostgreSQL operan el orquestador de cargas en Python, el monitor de AWS DMS y el dashboard de estado de cargas.</p>
-      <div class="acts"><a class="btn p" href="#web-analytics">Ver el sistema completo</a></div>
     </div>
   </section>
 </div>
 
-<article id="detail" class="dt band" hidden></article>
+<div id="detail" hidden></div>
 </main>
 
-<footer class="foot band" id="contacto">
-  <div class="wrap">
-    <div class="cth"><h2>Contacto</h2><p>Para hablar de un proyecto, escribime por WhatsApp, mail o LinkedIn.</p></div>
-    <ul class="ctl">
-      <li><span>Celular y WhatsApp</span><a href="https://wa.me/59899222742">099 222 742</a><button type="button" data-copy="099222742">Copiar</button></li>
-      <li><span>Mail</span><a href="mailto:ticianogonzalezdeambrosis@gmail.com">ticianogonzalezdeambrosis@gmail.com</a><button type="button" data-copy="ticianogonzalezdeambrosis@gmail.com">Copiar</button></li>
-      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ticiano-gonzalez-00a492268/">linkedin.com/in/ticiano-gonzalez-00a492268</a></li>
-    </ul>
-    <p class="sig"><span class="flogo" role="img" aria-label="Kovix"><svg class="lg" viewBox="0 0 416 96" width="113" height="26" aria-hidden="true"><rect x="0" y="0" width="96" height="96" rx="22" fill="currentColor"/><polygon points="55.39,22 69.54,22 43.54,48 69.54,74 55.39,74 29.39,48" class="k-ch"/><rect x="26.46" y="22" width="10" height="52" class="k-st"/><g transform="translate(126 0)"><polygon points="27,36 42,36 19.5,66 42,96 27,96 4.5,66" fill="currentColor"/><rect x="0" y="0" width="12" height="96" fill="currentColor"/><circle cx="86" cy="66" r="24" fill="none" stroke="currentColor" stroke-width="12"/><polygon points="128,36 140.92,36 164.92,96 152,96" fill="currentColor"/><polygon points="176,36 188.92,36 164.92,96 152,96" fill="currentColor"/><rect x="203" y="36" width="12" height="60" fill="currentColor"/><rect x="203" y="14" width="12" height="12" fill="currentColor"/><polygon points="229,36 244,36 289,96 274,96" fill="currentColor"/><polygon points="274,36 289,36 244,96 229,96" fill="currentColor"/></g></svg></span><span>Portfolio de Ticiano González, 2026</span></p>
+<footer>
+  <section class="ct band kb sec" id="contacto">
+    <div class="wrap">
+      <div><h2>Hablemos de tu proyecto</h2><p>Escribime por WhatsApp, mail o LinkedIn y vemos juntos qué necesitás.</p></div>
+      <ul class="ctl">
+        <li><span>Celular y WhatsApp</span><a href="https://wa.me/59899222742">099 222 742</a><button type="button" data-copy="099222742">Copiar</button></li>
+        <li><span>Mail</span><a href="mailto:ticianogonzalezdeambrosis@gmail.com">ticianogonzalezdeambrosis@gmail.com</a><button type="button" data-copy="ticianogonzalezdeambrosis@gmail.com">Copiar</button></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ticiano-gonzalez-00a492268/">linkedin.com/in/ticiano-gonzalez-00a492268</a></li>
+      </ul>
+    </div>
+  </section>
+  <div class="sig band">
+    <div class="wrap"><span role="img" aria-label="Kovix"><svg class="lg" viewBox="0 0 416 96" width="108" height="25" aria-hidden="true"><rect x="0" y="0" width="96" height="96" rx="22" fill="#ffffff"/><polygon points="55.39,22 69.54,22 43.54,48 69.54,74 55.39,74 29.39,48" class="k-ch"/><rect x="26.46" y="22" width="10" height="52" fill="#0e1116"/><g transform="translate(126 0)" class="k-wm"><polygon points="27,36 42,36 19.5,66 42,96 27,96 4.5,66"/><rect x="0" y="0" width="12" height="96"/><circle cx="86" cy="66" r="24" fill="none" stroke="currentColor" stroke-width="12"/><polygon points="128,36 140.92,36 164.92,96 152,96"/><polygon points="176,36 188.92,36 164.92,96 152,96"/><rect x="203" y="36" width="12" height="60"/><rect x="203" y="14" width="12" height="12"/><polygon points="229,36 244,36 289,96 274,96"/><polygon points="274,36 289,36 244,96 229,96"/></g></svg></span><span>Portfolio de Ticiano González, 2026</span></div>
   </div>
 </footer>
 
 <script>
 {
 const P=[
-{id:'trazaverde',name:'TrazaVerde',org:'Proyecto propio',kind:'App móvil, web y API',year:'2026',c:'--green',img:'img/tv-panel.jpg',
- show:6,
- tags:['Expo','React Native','NestJS','PostgreSQL','iOS y Android','Beta','Next.js','PostGIS','TypeScript','APIs REST','Mapas','Dashboards','React'],
+{id:'trazaverde',name:'TrazaVerde',sn:'TrazaVerde',dom:'TrazaVerde, demo con datos ficticios',org:'Proyecto propio',kind:'App móvil, web y API',year:'2026',img:'img/tv-panel.jpg',
+ tags:['Expo','React Native','NestJS','PostgreSQL','PostGIS','Next.js','TypeScript','Mapas'],
  short:'Trazabilidad de residuos con fiscalización en campo: app móvil que funciona sin señal, con foto, GPS y QR firmado, más web de gestión y API.',
  lead:'Sistema de trazabilidad de residuos con fiscalización en campo. Una app móvil registra retiros, entregas y controles aunque no haya señal, con foto, GPS y verificación de QR; una web resuelve trámites, evaluación y monitoreo, y una API sincroniza todo. Está en fase beta y la demo usa datos ficticios.',
  figs:[['3','apps en un monorepo'],['6','roles de usuario'],['2','plataformas móviles'],['4','decisiones de arquitectura']],
@@ -280,8 +348,8 @@ const P=[
   ['Documentación','Arquitectura, decisiones registradas (ADR), manual de usuario por rol, manual técnico con despliegue y backups, y metodología.']],
  stack:[['App móvil','Expo SDK 58, React Native, Expo Router, SQLite, cámara, ubicación, notificaciones push, mapas nativos'],['Web','Next.js 16, React 19, TanStack Query, MapLibre GL, Tailwind CSS'],['API','NestJS 11, Prisma, OpenAPI con Swagger, JWT con refresh token'],['Datos y archivos','PostgreSQL con PostGIS, almacenamiento compatible con S3 (MinIO) con URLs prefirmadas'],['Compartido','Monorepo con pnpm y Turborepo, esquemas Zod y reglas de negocio comunes en TypeScript'],['Calidad','Jest, pruebas de punta a punta con Supertest y Playwright, CI en GitHub Actions, Docker Compose']],
  note:'Proyecto propio en fase beta. Empresas, personas y documentos de la demo son ficticios.'},
-{id:'web-analytics',name:'Web Analytics',org:'Kuack Media',kind:'Plataforma de datos',year:'2026',c:'--blue',img:'img/analytics-mock.jpg',pos:'left top',
- tags:['PostgreSQL','Python','TypeScript','AWS','React','FastAPI','APIs REST','Dashboards'],
+{id:'web-analytics',name:'Web Analytics',sn:'Web Analytics',dom:'Web Analytics',org:'Kuack Media',kind:'Plataforma de datos',year:'2026',img:'img/analytics-mock.jpg',pos:'left top',
+ tags:['PostgreSQL','Python','FastAPI','AWS','React','TypeScript','Dashboards'],
  short:'Plataforma de analytics de punta a punta para apps de música: replicación de datos, DWH en PostgreSQL, orquestación de cargas y una app web con seguridad por filas.',
  lead:'Kuack Media opera apps de música para operadores de telecomunicaciones de varios países. Esta plataforma lleva los datos desde que alguien abre una app hasta el tablero que mira el negocio, con PostgreSQL como centro del modelo.',
  figs:[['4','capas del DWH en PostgreSQL'],['7','datamarts activos'],['8','hilos de trabajo del orquestador'],['3','roles con seguridad por filas']],
@@ -295,8 +363,8 @@ const P=[
  stack:[['Datos','PostgreSQL (DWH), PostgreSQL 16, MySQL, Amazon Redshift Serverless, Tableau Cloud'],['Integración','AWS DMS, procedimientos almacenados, vistas materializadas, extractos de Tableau'],['Backend','Python, FastAPI, SQLAlchemy 2, Alembic, psycopg, PyJWT, jsonschema, pandas, Streamlit'],['Frontend','React, Vite, TypeScript, React Router, ECharts'],['Infraestructura','AWS Elastic Beanstalk, Docker Compose para desarrollo'],['Calidad','pytest con tests de seguridad por filas, ADR, documentación técnica']],
  role:'Trabajo en el equipo de BI y Big Data de Kuack Media. Mi foco es el DWH en PostgreSQL y su orquestación: procedimientos, vistas materializadas, replicación con AWS DMS, monitoreo y recuperación de huecos de datos.',
  note:'Sistema interno: se muestra la arquitectura, sin datos ni nombres de clientes.'},
-{id:'tatutaller',name:'TatuTaller',org:'Tatú Taller',kind:'Web full-stack',year:'2025',c:'--red',img:'img/tatu-thumb.jpg',
- tags:['Spring Boot','React','MySQL','AWS','APIs REST','Mapas','Dashboards','Mercado Pago'],
+{id:'tatutaller',name:'TatuTaller',sn:'TatuTaller',dom:'tatutaller.com.uy',org:'Tatú Taller',kind:'Web full-stack',year:'2025',img:'img/tatu-desktop.jpg',mob:'img/tatu-movil.jpg',
+ tags:['Spring Boot','React','MySQL','AWS','Mercado Pago','Mapas'],
  short:'Reservas de clases, tienda online con Mercado Pago y paneles de gestión para un taller de cerámica, con cliente real.',
  lead:'Tatú Taller coordinaba reservas por WhatsApp y llevaba sus productos en Excel. La plataforma automatiza las reservas, vende insumos online y centraliza la gestión. Proyecto final de Analista en Tecnologías de la Información (Universidad ORT Uruguay), hecho en colaboración con una compañera.',
  figs:[['12','sprints de dos semanas'],['4','roles de usuario'],['3','servicios externos'],['247','commits']],
@@ -312,7 +380,7 @@ const P=[
  quote:['La propuesta de la página web superó nuestras expectativas.','Equipo de Tatú Taller, en su carta de cierre del proyecto'],
  note:'El sitio estuvo en producción en tatutaller.com.uy; hoy está fuera de línea.',
  links:[['Repositorio backend','https://github.com/MaSofiaPerez/tatutallerBack'],['Repositorio frontend','https://github.com/MaSofiaPerez/tatutallerfront']]},
-{id:'materializa',name:'Grupo Materializa',org:'Importadora de materiales',kind:'Sitio y catálogo',year:'2025–2026',c:'--blk',img:'img/materializa-desktop.jpg',mob:'img/materializa-movil.jpg',
+{id:'materializa',name:'Grupo Materializa',sn:'Materializa',dom:'grupomaterializa.com.uy',org:'Importadora de materiales',kind:'Sitio y catálogo',year:'2025–2026',img:'img/materializa-desktop.jpg',mob:'img/materializa-movil.jpg',
  tags:['Next.js','TypeScript','React','Tailwind','JavaScript'],
  short:'Sitio y lista de precios para una importadora de materiales de terminación, con cotización que se envía por WhatsApp o mail.',
  lead:'Grupo Materializa importa y distribuye materiales de terminación para obra. El sitio presenta el catálogo con precios en dólares y permite armar una cotización sin registrarse.',
@@ -323,7 +391,7 @@ const P=[
   ['Dos versiones','La primera en Next.js con TypeScript y Tailwind; la actual reescrita en HTML, CSS y JavaScript sin dependencias.']],
  stack:[['Versión actual','HTML, CSS, JavaScript, imágenes WebP'],['Versión 1','Next.js 14, React, TypeScript, Tailwind CSS, Framer Motion, GSAP, Swiper'],['Hosting','Hosting propio con dominio .com.uy']],
  links:[['Ver sitio','https://grupomaterializa.com.uy']]},
-{id:'instinto-fishing',name:'Instinto Fishing',org:'Señuelos de pesca',kind:'Landing y catálogo',year:'2026',c:'--amber',img:'img/pesca-desktop.jpg',mob:'img/pesca-movil.jpg',
+{id:'instinto-fishing',name:'Instinto Fishing',sn:'Instinto Fishing',dom:'instintofishing.com',org:'Señuelos de pesca',kind:'Landing y catálogo',year:'2026',img:'img/pesca-desktop.jpg',mob:'img/pesca-movil.jpg',
  tags:['JavaScript','HTML','CSS','Mapas','GitHub Pages'],
  short:'Catálogo de 12 modelos y 77 variantes de señuelos con pedido directo por WhatsApp y descuento por cantidad calculado al momento.',
  lead:'Instinto Fishing vende señuelos para tararira y dorado. La landing muestra cada modelo con sus colores y lleva el pedido a WhatsApp con el detalle y el descuento aplicado.',
@@ -335,7 +403,7 @@ const P=[
   ['Ubicación','Mapa embebido de la zona de entrega.']],
  stack:[['Frontend','HTML, CSS y JavaScript sin dependencias ni build'],['Contenido','Catálogo en un archivo de datos, imágenes WebP'],['Hosting','GitHub Pages con dominio propio']],
  links:[['Ver sitio','https://instintofishing.com']]},
-{id:'sabores-yayaya',name:'Sabores de la Yayáya',org:'Pastelería artesanal',kind:'Sitio web',year:'2026',c:'--pink',img:'img/yaya-desktop.jpg',mob:'img/yaya-movil.jpg',
+{id:'sabores-yayaya',name:'Sabores de la Yayáya',sn:'Yayáya',dom:'saboresdelayayaya.com',org:'Pastelería artesanal',kind:'Sitio web',year:'2026',img:'img/yaya-desktop.jpg',mob:'img/yaya-movil.jpg',
  tags:['JavaScript','HTML','CSS','GitHub Pages'],
  short:'Sitio para una pastelería artesanal de Santa Lucía: productos, línea sin azúcar, cumpleaños, galería y pedidos por WhatsApp.',
  lead:'Sabores de la Yayáya hace alfajores, tortas y mesas dulces en Santa Lucía, Canelones. El sitio muestra todo el surtido con fotos reales y lleva los pedidos a WhatsApp.',
@@ -347,12 +415,44 @@ const P=[
  stack:[['Frontend','HTML, CSS y JavaScript'],['Hosting','GitHub Pages con dominio propio']],
  links:[['Ver sitio','https://saboresdelayayaya.com']]}
 ];
-const ORD=['web-analytics','tatutaller','materializa','trazaverde','instinto-fishing','sabores-yayaya'];
+const ORD=['materializa','web-analytics','sabores-yayaya','tatutaller','trazaverde','instinto-fishing'];
 P.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const BY={};P.forEach(p=>BY[p.id]=p);
-const KEYS=['PostgreSQL','React Native','APIs REST','TypeScript','Next.js','React','Mapas','Dashboards','AWS'];
+const LY=[['Interfaz','Lo que ve y usa la gente'],['Servidor','Lógica, usuarios y permisos'],['Datos','Dónde vive la información'],['Infraestructura','Dónde corre y se publica']];
+const NO=['','Sin servidor','Sin base de datos',''];
+const SK={
+ 'web-analytics':{l:[['React','Vite','TypeScript','ECharts'],['Python','FastAPI','Orquestador propio'],['PostgreSQL','MySQL','Redshift'],['AWS Beanstalk','AWS DMS']],i:'Tableau Cloud'},
+ 'materializa':{l:[['HTML, CSS y JS','Next.js en la v1'],null,['Catálogo en un archivo'],['Hosting propio']],i:'WhatsApp y mail'},
+ 'trazaverde':{l:[['React Native','Expo','Next.js'],['NestJS','Prisma','JWT'],['PostgreSQL','PostGIS','MinIO'],['Docker','GitHub Actions']],i:'Mapas y notificaciones push'},
+ 'instinto-fishing':{l:[['HTML, CSS y JS'],null,['Catálogo en un archivo'],['GitHub Pages']],i:'WhatsApp y mapa'},
+ 'tatutaller':{l:[['React','Redux','Tailwind'],['Java','Spring Boot','JWT'],['MySQL en Amazon RDS'],['AWS Amplify','Beanstalk','Route 53']],i:'Mercado Pago, Google y Gmail'},
+ 'sabores-yayaya':{l:[['HTML, CSS y JS'],null,null,['GitHub Pages']],i:'WhatsApp'}};
+const site=p=>(p.links||[]).find(l=>l[0]==='Ver sitio');
 const T=(x,y,s,c,a)=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a||'middle'}">${s}</text>`;
 const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.getElementById('nP').textContent=P.length;
+document.getElementById('nC').textContent=P.filter(p=>p.org!=='Proyecto propio').length;
+document.getElementById('nS').textContent=P.filter(site).length;
+document.getElementById('ixc').textContent=`${P.length} proyectos entre 2025 y 2026`;
+
+const frame=(p,lazy)=>`<span class="bw"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${p.dom}</span></span><img src="${p.img}" alt="" width="1200" height="750"${lazy?' loading="lazy"':''}${p.pos?` style="object-position:${p.pos}"`:''}></span>`;
+const row=(p,i)=>{const s=site(p);
+  return `<article class="row${i%2?' flip':''}"><div>
+  <p class="meta"><b>${p.org}</b><span>${p.kind}</span><span>${p.year}</span></p>
+  <h3><a href="#${p.id}">${p.name}</a></h3><p class="ds">${p.short}</p>
+  <div class="kf">${p.figs.slice(0,2).map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+  <ul class="tg">${p.tags.slice(0,5).map(t=>`<li>${t}</li>`).join('')}</ul>
+  <div class="acts"><a class="btn p" href="#${p.id}">Ver el proyecto</a>${s?`<a class="btn" href="${s[1]}">${s[1].replace('https://','')} <span aria-hidden="true">↗</span></a>`:''}</div></div>
+  <a class="shot${p.mob?' hm':''}" href="#${p.id}" aria-label="Ver ${p.name}">${frame(p,i>0)}${p.mob?`<span class="ph"><img src="${p.mob}" alt="" width="390" height="844" loading="lazy"></span>`:''}</a></article>`;};
+document.getElementById('rows').innerHTML=P.map(row).join('');
+
+const light=P.filter(p=>!SK[p.id].l[1]).length;
+document.getElementById('find').textContent=`Cada proyecto lleva solo las capas que necesita. ${light} de los ${P.length} funcionan sin servidor: son sitios rápidos y simples de mantener. Los sistemas suman API, base de datos y nube.`;
+const lbl=`<div class="tw lbl" aria-hidden="true"><div></div>${LY.map(l=>`<div class="lb"><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}<div class="lb"><span>Se conecta con</span></div></div>`;
+const tower=p=>{const s=SK[p.id];
+  return `<div class="tw"><a class="twh" href="#${p.id}"><b>${p.name}</b><span>${p.kind}</span></a>${s.l.map((l,k)=>l?`<div class="ly l${k}"><small>${LY[k][0]}</small><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:`<div class="ly no"><small>${LY[k][0]}</small><span>${NO[k]}</span></div>`).join('')}<div class="ig"><small>Se conecta con</small><span>${s.i}</span></div></div>`;};
+document.getElementById('stk').innerHTML=lbl+P.map(tower).join('');
 
 const PIPE={min:1080,st:[
  {n:'Apps y landings',d:['sesiones y eventos']},
@@ -408,45 +508,31 @@ const route=(s,cfg)=>{
   const f=s.parentElement;if(f.style.height!==H+'px')f.style.height=H+'px';
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o;
 };
-const obs=[];
-const watch=(el,cfg)=>{const ro=new ResizeObserver(()=>route(el,cfg));ro.observe(el);obs.push(ro);};
 
-const thumb=p=>`<div class="th"><img src="${p.img}" alt="" loading="lazy" width="1200" height="750"${p.pos?` style="object-position:${p.pos}"`:''}></div>`;
-const MOCK=`<figure class="brw" style="margin-top:28px"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Analytics</span></div><img src="img/analytics-mock.jpg" width="1800" height="1125" alt="Pantalla de inicio de la app de analytics con datos simulados"><figcaption>Vista de la app con datos simulados. El sistema real es interno de Kuack Media.</figcaption></figure>`;
-const card=p=>`<a class="card${p.wide?' wide':''}" href="#${p.id}" style="--c:var(${p.c})" data-t="${p.tags.join('|')}">${thumb(p)}<div class="cb"><p class="by"><span><i></i>${p.org}</span><span>${p.year}</span></p><h3>${p.name}</h3><p class="ds">${p.short}</p><ul class="tg">${p.tags.slice(0,p.show||4).map(t=>`<li>${t}</li>`).join('')}</ul></div></a>`;
-const grid=document.getElementById('grid');
-grid.innerHTML=P.map(card).join('');
-
-const chips=document.getElementById('chips'),live=document.getElementById('live');
-chips.innerHTML=['Todos',...KEYS].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==='Todos'}">${k}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
-  chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  let c=0;grid.querySelectorAll('.card').forEach(el=>{const on=k==='Todos'||el.dataset.t.split('|').includes(k);el.classList.toggle('dim',!on);if(on)c++;});
-  live.textContent=k==='Todos'?'':`${c} ${c===1?'proyecto usa':'proyectos usan'} ${k}`;});
-
-
+const MOCK=`<figure class="bw"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Web Analytics</span></span><img src="img/analytics-mock.jpg" width="1800" height="1125" alt="Pantalla de inicio de la app de analytics con indicadores, sesiones diarias, usuarios por país, aplicaciones y cobros, con datos simulados" style="aspect-ratio:auto"><figcaption>Vista de la app con datos simulados. El sistema real es interno de Kuack Media.</figcaption></figure>`;
 const det=document.getElementById('detail'),home=document.getElementById('home');
 const detail=p=>{
   const i=P.indexOf(p),nx=P[(i+1)%P.length];
   let pic='';
-  if(p.pic==='pipe')pic=`${MOCK}<div class="blk"><h3>Arquitectura</h3><div class="fig" style="--line:var(--blue);margin-top:4px"><svg class="rsvg" data-cfg="pipe" role="img" aria-label="Arquitectura de la plataforma de datos"></svg></div><p class="note">${p.note}</p></div>`;
-  else if(p.pic==='tatu')pic=`<div class="fig" style="--line:var(--red)"><svg class="rsvg" data-cfg="tatu" role="img" aria-label="Arquitectura en AWS: Route 53, Amplify con CloudFront, Elastic Beanstalk y Amazon RDS, con Mercado Pago, Google OAuth y Gmail"></svg></div><div class="shots one"><img src="img/tatu-agenda.jpg" width="1194" height="550" alt="Agenda de reservas con horarios por profesor y cupos" loading="lazy"></div><p class="note">${p.note}</p>`;
-  else if(p.gallery){const g=p.gallery;pic=`<figure class="brw" style="margin-top:28px"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${p.name}</span></div><img src="${g[0][0]}" width="1440" height="900" alt="${g[0][1]}"><figcaption>${g[0][1]}</figcaption></figure><div class="gal">${g.slice(1).map(x=>`<figure><img src="${x[0]}" width="1200" height="750" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><p class="note">${p.note}</p>`;}
-  else pic=`<div class="shots"><img src="${p.img}" width="1200" height="750" alt="Sitio de ${p.name} en escritorio"><img class="m" src="${p.mob}" width="390" height="844" alt="Sitio de ${p.name} en el celular" loading="lazy"></div>`;
+  if(p.pic==='pipe')pic=`${MOCK}<div class="blk"><h3>Arquitectura</h3><div class="scroll"><div class="fig" style="--line:var(--blue)"><svg class="rsvg" data-cfg="pipe" role="img" aria-label="Arquitectura de la plataforma de datos: apps, API de eventos, MySQL, AWS DMS, PostgreSQL, Redshift y Tableau, y app de analytics"></svg></div></div><p class="note">${p.note}</p></div>`;
+  else if(p.pic==='tatu')pic=`<div class="shots" style="margin-bottom:48px"><img src="${p.img}" width="1200" height="750" alt="Inicio de Tatú Taller en escritorio, con el carrusel de clases de cerámica"><img src="${p.mob}" width="390" height="844" alt="Inicio de Tatú Taller en el celular" loading="lazy"></div><h3 style="font-size:26px">Arquitectura</h3><div class="fig" style="--line:var(--blue)"><svg class="rsvg" data-cfg="tatu" role="img" aria-label="Arquitectura en AWS: Route 53, Amplify con CloudFront, Elastic Beanstalk y Amazon RDS, con Mercado Pago, Google OAuth y Gmail"></svg></div><div class="shots one"><img src="img/tatu-agenda.jpg" width="1194" height="550" alt="Agenda de reservas con horarios por profesor y cupos" loading="lazy"></div><p class="note">${p.note}</p>`;
+  else if(p.gallery){const g=p.gallery;pic=`<figure class="bw"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${p.dom}</span></span><img src="${g[0][0]}" width="1440" height="900" alt="${g[0][1]}" style="aspect-ratio:auto"><figcaption>${g[0][1]}</figcaption></figure><div class="gal">${g.slice(1).map(x=>`<figure><img src="${x[0]}" width="1200" height="750" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><p class="note">${p.note}</p>`;}
+  else pic=`<div class="shots"><img src="${p.img}" width="1200" height="750" alt="Sitio de ${p.name} en escritorio"><img src="${p.mob}" width="390" height="844" alt="Sitio de ${p.name} en el celular" loading="lazy"></div>`;
   const steps=p.steps?`<div class="blk"><h3>${p.stepsTitle||'Cómo lo hicimos'}</h3><ol class="steps" style="--n:${p.steps.length}">${p.steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div>`:'';
-  const weak=p.weak?`<div class="blk weak"><h3>${p.weak.t}</h3><p class="wl">${p.weak.l}</p><ol class="steps" style="--n:${p.weak.st.length}">${p.weak.st.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol><div class="pts wp">${p.weak.pts.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div></div>`:'';
+  const weak=p.weak?`<div class="blk weak"><h3>${p.weak.t}</h3><p class="wl">${p.weak.l}</p><ol class="steps" style="--n:${p.weak.st.length}">${p.weak.st.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol><div class="pts">${p.weak.pts.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div></div>`:'';
   const role=p.role?`<div class="blk"><h3>Mi rol</h3><p style="max-width:44em">${p.role}</p></div>`:'';
   const quote=p.quote?`<div class="blk"><blockquote><p>“${p.quote[0]}”</p><footer>${p.quote[1]}</footer></blockquote></div>`:'';
-  const links=p.links?`<div class="acts">${p.links.map(l=>`<a class="btn" href="${l[1]}">${l[0]}</a>`).join('')}</div>`:'';
-  return `<div class="wrap" style="--c:var(${p.c})">
+  const links=p.links?`<div class="acts">${p.links.map(l=>`<a class="btn" href="${l[1]}">${l[0]} <span aria-hidden="true">↗</span></a>`).join('')}</div>`:'';
+  return `<section class="dhd band kb"><div class="wrap">
   <a class="back" href="#proyectos">← Todos los proyectos</a>
-  <div class="dh"><div><p class="by"><span><i></i>${p.org}</span><span>${p.kind}</span><span>${p.year}</span></p><h2>${p.name}</h2><p class="lead">${p.lead}</p><ul class="tg dtg">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-  <div class="figs" style="--n:${p.figs.length===4?2:p.figs.length}">${p.figs.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></div>
+  <div class="dh"><div><p class="meta"><b>${p.org}</b><span>${p.kind}</span><span>${p.year}</span></p><h2>${p.name}</h2><p class="lead">${p.lead}</p><ul class="tg">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  <div class="figs" style="--n:${p.figs.length===4?2:p.figs.length}">${p.figs.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></div></div></section>
+  <section class="dbody band"><div class="wrap">
   ${pic}${role}${weak}${steps}
   <div class="cols"><div><h3>Qué hace</h3><ul class="fl">${p.feats.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul></div>
-  <div><h3>Con qué está hecho</h3><div class="scroll"><table><tbody>${p.stack.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div></div></div>
+  <div><h3>Con qué está hecho</h3><div class="scroll"><table class="st"><tbody>${p.stack.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div></div></div>
   ${quote}${links}
-  <div class="next"><a class="back" href="#proyectos">← Todos los proyectos</a><a class="btn" href="#${nx.id}">Siguiente: ${nx.name} →</a></div></div>`;
+  <div class="next"><a class="back" href="#proyectos">← Todos los proyectos</a><a class="btn p" href="#${nx.id}">Siguiente: ${nx.name} →</a></div></div></section>`;
 };
 let curDet=[];
 const show=()=>{
@@ -456,7 +542,7 @@ const show=()=>{
     det.querySelectorAll('.rsvg').forEach(s=>{const cfg=s.dataset.cfg==='pipe'?PIPE:TATU;const ro=new ResizeObserver(()=>route(s,cfg));ro.observe(s);curDet.push(ro);});
     window.scrollTo(0,0);}
   else{det.hidden=true;det.innerHTML='';home.hidden=false;document.title='Portfolio Ticiano González';
-    const el=h&&document.getElementById(h);if(el)el.scrollIntoView();else window.scrollTo(0,0);}
+    const el=h&&h!=='inicio'&&document.getElementById(h);if(el)el.scrollIntoView();else window.scrollTo(0,0);}
 };
 document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button[data-copy]');if(!b)return;
   const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='Copiar'},1800)};
